@@ -1,0 +1,23 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Angular + AWS Hello World - a single Lambda function behind an HTTP API.
+
+Resources:
+  HelloFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Runtime: nodejs22.x
+      Handler: index.handler
+      CodeUri: hello/
+      Timeout: 10
+      Events:
+        HelloApi:
+          Type: HttpApi
+          Properties:
+            Path: /api/hello
+            Method: GET
+
+Outputs:
+  HelloApiUrl:
+    Description: Public URL of the hello endpoint
+    Value: !Sub "https://${ServerlessHttpApi}.execute-api.${AWS::Region}.amazonaws.com/api/hello"

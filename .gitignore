@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+frontend/.angular/
+backend/.aws-sam/
+samconfig.toml
+
+# Environment / secrets
+.env
+.env.*
+
+# Editors & OS
+.idea/
+.DS_Store
+Thumbs.db

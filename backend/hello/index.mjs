@@ -1,0 +1,13 @@
+export const handler = async (event) => {
+  return {
+    statusCode: 200,
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      message: "Hello World from AWS Lambda!",
+      timestamp: new Date().toISOString(),
+    }),
+  };
+};
+

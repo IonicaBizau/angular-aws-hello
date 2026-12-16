@@ -1,0 +1,15 @@
+<main>
+  <h1>Angular + AWS Hello World</h1>
+
+  <button (click)="loadMessage()">
+    Call AWS Lambda
+  </button>
+
+  <p>{{ message() }}</p>
+
+  @if (lastLoadedAt()) {
+      <p>Loaded at {{ lastLoadedAt() }}</p>
+  }
+
+  <p>Current time: {{time()}}</p>
+</main>
